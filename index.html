@@ -14,14 +14,14 @@ nav{font-size:14px;letter-spacing:.04em;text-transform:none}header h1{letter-spa
 .panel{border-radius:12px;padding:22px;box-shadow:0 5px 17px #263f2910}.panel h2{font-size:31px}
 .metric{background:#edf4ec;box-shadow:inset 0 2px #bfd4c2}.metric small{font-size:14px}.metric strong{font-size:34px;margin:0}.metric{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:92px;text-align:center}.metric small,.metric strong,#take{text-align:center}
 .btn{font-size:15px;border-radius:5px}.btn:hover{box-shadow:0 0 0 2px #7dae9270}
-.track{height:14px;border-radius:4px}.fill{border-radius:4px}.bar-row{font-size:15px}
+.track{height:14px;border-radius:4px}.fill{border-radius:4px}.bar-row{font-size:15px}.buttons{justify-content:center}.benchmark .links{text-align:center}.demo-buttons{margin-top:8px}
 th,td,th:first-child,td:first-child{text-align:center!important;padding:11px 9px}th{font-size:14px;background:#f0f3eb}td{font-size:15px}tbody tr:nth-child(even):not(.active){background:#faf8f1}
 .notice{font-size:14px;color:var(--muted)}.benchmark p{margin:8px 0}.benchmark .links{padding-top:10px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.panel{padding:17px}.metric strong{font-size:26px}th,td{padding:8px}}
 </style>
 <header><div class="wrap"><nav><span>Protein Dynamics and Ageing</span><a href="https://github.com/kunyuzeng/Protein_Dynamics_Ageing">GitHub ↗</a></nav><h1>Refold Eval</h1></div></header>
 <main class="wrap layout"><aside class="setup panel"><h2>Predictions</h2>
-<button class="btn primary" id="demo">Try the demo</button> <button class="btn" id="template">CSV template</button>
+<div class="buttons demo-buttons"><button class="btn primary" id="demo">Try the demo</button> <button class="btn" id="template">CSV template</button></div>
 <label for="input">Predictions CSV</label><input id="input" type="file" accept=".csv,text/csv">
 <label for="pairs">Site pairs CSV <small>(optional)</small></label><input id="pairs" type="file" accept=".csv,text/csv">
 <label for="baseline">Baseline model</label><select id="baseline"></select>
