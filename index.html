@@ -19,7 +19,7 @@ th,td,th:first-child,td:first-child{text-align:center!important;padding:11px 9px
 .notice{font-size:14px;color:var(--muted)}.benchmark p{margin:8px 0}.benchmark .links{padding-top:10px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.panel{padding:17px}.metric strong{font-size:26px}th,td{padding:8px}}
 </style>
-<header><div class="wrap"><nav><span>Protein Dynamics and Ageing</span><a href="https://github.com/kunyuzeng/Protein_Dynamics_Ageing">GitHub ↗</a></nav><h1>Refold Eval</h1><p>Compare predictions of changes at protein sites.</p></div></header>
+<header><div class="wrap"><nav><span>Protein Dynamics and Ageing</span><a href="https://github.com/kunyuzeng/Protein_Dynamics_Ageing">GitHub ↗</a></nav><h1>Refold Eval</h1></div></header>
 <main class="wrap layout"><aside class="setup panel"><h2>Predictions</h2>
 <button class="btn primary" id="demo">Try the demo</button> <button class="btn" id="template">CSV template</button>
 <label for="input">Predictions CSV</label><input id="input" type="file" accept=".csv,text/csv">
@@ -34,11 +34,11 @@ th,td,th:first-child,td:first-child{text-align:center!important;padding:11px 9px
 <div class="scroll"><table><thead><tr><th>Model</th><th>Pair accuracy ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>Δ accuracy (95% CI)</th></tr></thead><tbody id="table"></tbody></table></div>
 <div class="buttons"><button class="btn" id="csv">Export results CSV</button><button class="btn" id="json">Export report JSON</button></div>
 </section><section class="panel benchmark" aria-labelledby="benchmark-title">
-<div class="section-head"><div><h2 id="benchmark-title">Rat refolding benchmark</h2><p>Can young-rat refolding rank which sites change more with age?</p></div><span class="badge">16 Dec 2026</span></div>
+<div class="section-head"><div><h2 id="benchmark-title">Rat refolding benchmark</h2></div><span class="badge">16 Dec 2026</span></div>
 <div class="scroll"><table><thead><tr><th>Matching window</th><th>Proteins</th><th>Site pairs</th><th>Rank accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>Same cleavage site</td><td>385</td><td>8,655</td><td><strong>52.5%</strong></td><td>49.1% to 56.0%</td></tr>
 <tr><td>Within five residues</td><td>350</td><td>6,736</td><td><strong>55.1%</strong></td><td>51.6% to 58.6%</td></tr></tbody></table></div>
 <p class="links"><a href="https://zenodo.org/records/13795774">Age contrast</a> · <a href="https://zenodo.org/records/15103402">Refolding data</a> · <button class="btn" id="benchmarkDownload">Download results</button></p>
-<details><summary>How it was scored</summary><p>Rank sites by their refolding signal at five minutes. Compare site pairs within the same protein. Each protein counts equally; the intervals resample groups of related proteins. Each window has its own eligible set of pairs.</p></details></section><section class="panel"><div class="barhead"><div><h2>Observed vs. predicted</h2></div><select id="scatterModel" aria-label="Model for scatter plot"></select></div><p class="muted">Each dot is one site. The diagonal marks exact agreement.</p><figure id="scatter"></figure><small id="scatterCount"></small></section>
+<details><summary>How it was scored</summary><p>Rank sites by their refolding signal at five minutes. Compare site pairs within the same protein. Each protein counts equally; the intervals resample groups of related proteins. Each window has its own eligible set of pairs.</p></details></section><section class="panel"><div class="barhead"><div><h2>Observed vs. predicted</h2></div><select id="scatterModel" aria-label="Model for scatter plot"></select></div><figure id="scatter"></figure><small id="scatterCount"></small></section>
 <script type="application/json" id="benchmarkData">{"date":"2026-12-16","target":"Magnitude of age-associated CA1 LiP-MS change","score":"Magnitude of young-rat five-minute refolding signal; direct ranking with no fitted model","weighting":"Equal weight per protein; confidence intervals from 2500 homology-group resamples","sources":["https://zenodo.org/records/13795774","https://zenodo.org/records/15103402"],"comparisons":[{"panel":"Same cleavage site","proteins":385,"pairs":8655,"order":0.5245245108951033,"ci95":[0.4912919123849917,0.559542409637434]},{"panel":"Within five residues","proteins":350,"pairs":6736,"order":0.5513614235115742,"ci95":[0.5158072650621418,0.5862678104595151]}]}</script></div></main>
 <footer class="wrap">Refold Eval · Works offline with no installation</footer>
 <script>
