@@ -1,0 +1,45 @@
+{
+  "proteins": 2,
+  "sites": 4,
+  "pairs": 2,
+  "excluded_observed_ties": 0,
+  "groups": 2,
+  "baseline": "baseline",
+  "models": {
+    "baseline": {
+      "mae": 0.25,
+      "rmse": 0.25495097567963926,
+      "pair_accuracy": 0.25
+    },
+    "local": {
+      "mae": 0.07499999999999998,
+      "rmse": 0.08660254037844384,
+      "pair_accuracy": 1.0
+    }
+  },
+  "vs_baseline": {
+    "local": {
+      "mae": {
+        "delta": -0.17500000000000002,
+        "ci95": [
+          -0.2,
+          -0.15
+        ]
+      },
+      "rmse": {
+        "delta": -0.16834843530119542,
+        "ci95": [
+          -0.18424029756098453,
+          -0.15495097567963922
+        ]
+      },
+      "pair_accuracy": {
+        "delta": 0.75,
+        "ci95": [
+          0.5,
+          1.0
+        ]
+      }
+    }
+  }
+}

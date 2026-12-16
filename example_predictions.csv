@@ -1,0 +1,5 @@
+protein,site,group,observed,baseline,local
+demo_1,1,group_1,0.1,0.3,0.1
+demo_1,20,group_1,0.6,0.3,0.5
+demo_2,1,group_2,0.6,0.4,0.5
+demo_2,20,group_2,0.2,0.5,0.3
