@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Refold Eval | Protein-site benchmark</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ed;--card:#fffcf5;--ink:#14322d;--muted:#4a655d;--line:#d4dfd5;--leaf:#07654d;--mint:#c7f2d9;--gold:#e8b96e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}a{color:var(--leaf)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e8a944;outline-offset:3px}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}header{background:#102f28;color:#eff9ed;padding:25px 0 37px;overflow:hidden;position:relative}header::after{content:"";position:absolute;pointer-events:none;inset:0;background:repeating-radial-gradient(ellipse at 99% 86%,transparent 0 23px,#7ecaa016 24px 25px,transparent 26px 40px);mask-image:linear-gradient(90deg,transparent 45%,black)}nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;font:700 12px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}nav a{color:inherit;text-decoration:none}nav span{color:#b4e1c8}h1{font:500 clamp(43px,7vw,89px)/.94 Georgia,serif;letter-spacing:-.065em;margin:34px 0 16px;position:relative;z-index:1}header p{font-size:17px;color:#d4e8dd;max-width:540px;margin:0;position:relative;z-index:1}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;margin:22px auto 36px;align-items:start}.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px;min-width:0}.panel h2{font:500 29px/1.14 Georgia,serif;margin:0 0 7px;letter-spacing:-.025em}.muted,small{color:var(--muted)}.panel p{margin:6px 0 13px}.kicker,.step{letter-spacing:.11em;font:700 11px/1.4 ui-monospace,monospace;text-transform:uppercase;color:var(--leaf);display:block;margin-bottom:8px}.setup label{font-weight:650;display:block;margin:13px 0 5px}.setup input[type=file],select{max-width:100%;width:100%;border:1px solid var(--line);background:#fffdf7;border-radius:8px;padding:8px;color:var(--ink)}input::file-selector-button{border:0;border-radius:4px;padding:5px 7px;margin-right:7px;background:var(--mint);color:var(--ink)}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}.btn{border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:8px;padding:8px 11px;font-weight:650}.btn.primary{background:var(--leaf);color:white;border-color:var(--leaf)}.btn:hover{box-shadow:0 0 0 2px #91bc9f55}.btn:disabled{opacity:.45;cursor:default}details{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}summary{cursor:pointer;font-weight:650}code{font:12px ui-monospace,monospace;overflow-wrap:anywhere}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.badge{background:var(--mint);color:#15463a;border-radius:999px;padding:5px 10px;white-space:nowrap;font-size:12px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.metric{border:1px solid var(--line);border-radius:10px;background:#f4f8ee;padding:11px}.metric strong{font:500 clamp(22px,3vw,33px)/1 Georgia,serif;display:block;margin:6px 0}.metric small{font-size:12px}.result{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.barhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.barhead select{width:auto;min-width:128px}.bar-row{display:grid;grid-template-columns:minmax(72px,115px) 1fr 64px;gap:9px;align-items:center;font-size:13px;margin:8px 0}.bar-name{overflow-wrap:anywhere}.track{height:13px;border-radius:8px;background:#e4eee5;overflow:hidden}.fill{height:100%;border-radius:8px;background:#19826a}.bar-row.base .fill{background:#c69648}.num{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:12px}tr.active td{background:#e6f5e8}figure{margin:0}svg{display:block;width:100%;height:auto;max-width:570px;margin:auto;color:var(--muted)}.note{background:#eef6ea;padding:10px 12px;border-radius:8px;color:#294a42;font-size:13px}#status[data-error=true]{color:#882f27}footer{font-size:12px;color:var(--muted);padding:0 0 35px}.hidden{display:none!important}@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{width:min(100% - 26px,700px)}header{padding-bottom:27px}h1{margin-top:25px}}@media(prefers-reduced-motion:no-preference){.fill{transition:width .25s}}
+</style>
+<header><div class="wrap"><nav><span>Open research tool · v0.2</span><a href="https://github.com/kunyuzeng/Protein_Dynamics_Ageing">GitHub ↗</a></nav><h1>Refold Eval</h1><p>See which model gets the size of a protein-site change right, and which model is better at putting the changing sites in order.</p></div></header>
+<main class="wrap layout"><aside class="setup panel"><span class="step">01 / Load</span><h2>Bring predictions</h2><p class="muted">Run the synthetic demo, or compare models from one CSV. Your files stay in this browser.</p>
+<button class="btn primary" id="demo">Try the demo</button> <button class="btn" id="template">CSV template</button>
+<label for="input">Predictions CSV</label><input id="input" type="file" accept=".csv,text/csv">
+<label for="pairs">Site pairs CSV <small>(optional)</small></label><input id="pairs" type="file" accept=".csv,text/csv">
+<label for="baseline">Baseline model</label><select id="baseline"></select>
+<div class="buttons"><button class="btn primary" id="run">Run comparison</button></div><p id="status" role="status" aria-live="polite"></p>
+<details><summary>CSV format &amp; methods</summary><p>Use one row per site: <code>protein,site,group,observed,model_A,model_B</code>. Give related proteins the same group ID and use held-out predictions. Sites are integer coordinates.</p><p>Optional pairs: <code>protein,site_a,site_b</code>. Without this file, all pairs within each protein are compared. Pairs tied in observations are excluded; ties in predictions get half credit.</p><p>Each protein counts equally. Uncertainty uses a paired bootstrap over protein groups, keeping predictions fixed.</p></details></aside>
+<div class="result" id="results"><section class="panel"><div class="section-head"><div><span class="step">02 / Compare</span><h2>Benchmark results</h2></div><span class="badge" id="badge"></span></div>
+<div class="stats" id="stats"></div><p class="note" id="take"></p>
+<div class="barhead"><strong id="chartLabel">Compare models</strong><select id="measure" aria-label="Chart metric"><option value="order">Pair accuracy</option><option value="mae">MAE</option><option value="rmse">RMSE</option></select></div>
+<div id="bars"></div><small id="barNote"></small>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Pair accuracy ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>Δ accuracy (95% CI)</th></tr></thead><tbody id="table"></tbody></table></div>
+<div class="buttons"><button class="btn" id="csv">Export results CSV</button><button class="btn" id="json">Export report JSON</button></div>
+</section><section class="panel"><div class="barhead"><div><span class="step">03 / Inspect</span><h2>Where is the error?</h2></div><select id="scatterModel" aria-label="Model for scatter plot"></select></div><p class="muted">Each dot shows a tested site. Close to the diagonal means the predicted and observed change agree.</p><figure id="scatter"></figure><small id="scatterCount"></small></section></div></main>
+<footer class="wrap">Refold Eval · Works offline with no installation · Demo observations are synthetic</footer>
+<script>
+"use strict";
+const $=x=>document.getElementById(x), headers=['protein','site','group','observed'];
+const demo="protein,site,group,observed,sequence_baseline,local_refold\n"+Array.from({length:48},(_,i)=>{
+ const p=Math.floor(i/8)+1,s=i%8+1,y=.21*p+.11*s+.22*Math.sin(i*.85);return ['DEMO_'+p,s*8,'G'+Math.ceil(p/1.5),y.toFixed(4),(.23*p+.38+.26*Math.cos(i*1.1)).toFixed(4),(y+.22*Math.cos(i*1.9)+.08*Math.sin(i*.8)).toFixed(4)].join(',');
+}).join('\n');
+function parseCSV(text){
+ text=text.replace(/^\uFEFF/,'');let val='',row=[],rows=[],quoted=false,closed=false;
+ for(let i=0;i<text.length;i++){
+ const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){val+='"';i++;}else if(c==='"'){quoted=false;closed=true;}else val+=c;continue;}
+ if(c==='"'){if(val!==''||closed)throw Error('Unexpected quote in CSV.');quoted=true;}
+ else if(c===','){row.push(val);val='';closed=false;}
+ else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(val);if(row.some(v=>v.trim()))rows.push(row);row=[];val='';closed=false;}
+ else {if(closed)throw Error('Unexpected text after quoted field.');val+=c;}}
+ if(quoted)throw Error('Unclosed quote in CSV.');row.push(val);if(row.some(v=>v.trim()))rows.push(row);
+ if(rows.length<2)throw Error('CSV needs a header and at least one data row.');
+ const cols=rows.shift().map(v=>v.trim());if(cols.some(v=>!v)||new Set(cols).size!==cols.length)throw Error('Column names must be unique and non-empty.');
+ if(rows.some(r=>r.length!==cols.length))throw Error('Some CSV rows have the wrong number of columns.');
+ return {cols,rows:rows.map(r=>Object.fromEntries(cols.map((c,i)=>[c,r[i].trim()])))};
+}
+function finite(v,c){if(v===''||!Number.isFinite(Number(v)))throw Error('Missing or invalid number in '+c+'.');return Number(v);}
+function siteID(v){const n=finite(v,'site');if(!Number.isSafeInteger(n))throw Error('Site coordinates must be integers.');return n;}
+function mean(a){return a.reduce((s,v)=>s+v,0)/a.length;}
+function core(text, pairText, base, draws=800){
+ const d=parseCSV(text);if(headers.some(c=>!d.cols.includes(c)))throw Error('Required columns: '+headers.join(', ')+'.');
+ const models=d.cols.filter(c=>!headers.includes(c));if(models.length<2||models.length>20)throw Error('Include 2 to 20 numeric prediction columns after the four required columns.');
+ if(!models.includes(base))base=models[0];
+ const g=new Map(), used=new Map(), explicit=new Map();
+ for(const r of d.rows){const p=r.protein, s=siteID(r.site);if(!p||!r.group)throw Error('Protein and group IDs cannot be blank.');if(!g.has(p))g.set(p,{group:r.group,sites:new Map()});const t=g.get(p);if(t.group!==r.group||t.sites.has(s))throw Error('Duplicate site or inconsistent group for '+p+'.');t.sites.set(s,[finite(r.observed,'observed'),...models.map(m=>finite(r[m],m))]);}
+ let pairTotal=0;
+ if(pairText){const q=parseCSV(pairText);if(!['protein','site_a','site_b'].every(c=>q.cols.includes(c)))throw Error('Pair CSV requires protein, site_a, site_b.');
+ const seen=new Set();for(const r of q.rows){const a=siteID(r.site_a),b=siteID(r.site_b),p=r.protein, ss=g.get(p)?.sites,key=JSON.stringify([p,Math.min(a,b),Math.max(a,b)]);
+ if(a===b||!ss?.has(a)||!ss?.has(b)||seen.has(key))throw Error('Invalid or repeated pair for '+p+'.');seen.add(key);
+ if(!explicit.has(p))explicit.set(p,[]);explicit.get(p).push([a,b]);pairTotal++;}}
+ else for(const {sites} of g.values())pairTotal+=sites.size*(sites.size-1)/2;
+ if(pairTotal>250000)throw Error('More than 250,000 pairs. Supply a focused site-pairs CSV, or use the Python CLI.');
+ let count=0,ties=0; const pg=new Map(), stats=[], points=[];
+ for(const [protein,{group,sites}] of g){let np=0;const hits=Array(models.length).fill(0);const comparable=new Set();
+ function compare(a,b){const u=sites.get(a),v=sites.get(b),observed=Math.sign(u[0]-v[0]);if(!observed){ties++;return;}
+ np++;comparable.add(a);comparable.add(b);for(let j=0;j<models.length;j++){const z=observed*Math.sign(u[j+1]-v[j+1]);hits[j]+=z===0?.5:Number(z>0);}}
+ if(pairText)for(const [a,b] of (explicit.get(protein)||[]))compare(a,b);else{const ss=[...sites.keys()];for(let a=0;a<ss.length;a++)for(let b=a+1;b<ss.length;b++)compare(ss[a],ss[b]);}
+ if(!np)continue;count+=np;
+ for(const s of comparable)points.push({protein,site:s,values:sites.get(s)});
+ const a=models.map((m,j)=>{const e=[...comparable].map(k=>Math.abs(sites.get(k)[0]-sites.get(k)[j+1]));return [mean(e),mean(e.map(a=>a*a)),hits[j]/np];});
+ stats.push(a);if(!pg.has(group))pg.set(group,{n:0,v:models.map(()=>[0,0,0])});const u=pg.get(group);u.n++;a.forEach((m,j)=>m.forEach((v,k)=>u.v[j][k]+=v));
+ }
+ if(!count)throw Error('No comparable pairs with different observed values.');
+ const bs=models.indexOf(base),gs=[...pg.values()];
+ let seed=42;const rng=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+ const boot=models.map(()=>[[],[],[]]), by=gs.length;
+ if(by>1){for(let z=0;z<draws;z++){let n=0;const s=models.map(()=>[0,0,0]);for(let i=0;i<by;i++){const q=gs[Math.floor(rng()*by)];n+=q.n;q.v.forEach((m,j)=>m.forEach((v,k)=>s[j][k]+=v));}
+ const b=[s[bs][0]/n,Math.sqrt(s[bs][1]/n),s[bs][2]/n];s.forEach((m,j)=>[m[0]/n,Math.sqrt(m[1]/n),m[2]/n].forEach((v,k)=>boot[j][k].push(v-b[k])));}}
+ const ci=ar=>{if(!ar.length)return null;ar.sort((a,b)=>a-b);return [ar[Math.floor(ar.length*.025)],ar[Math.min(ar.length-1,Math.floor(ar.length*.975))]];};
+ const summary=models.map((name,j)=>{const t=stats.map(a=>a[j]);return {model:name,mae:mean(t.map(a=>a[0])),rmse:Math.sqrt(mean(t.map(a=>a[1]))),order:mean(t.map(a=>a[2])),ci:{mae:ci(boot[j][0]),rmse:ci(boot[j][1]),order:ci(boot[j][2])}};});
+ const b=summary[bs];summary.forEach(r=>r.delta={mae:r.mae-b.mae,rmse:r.rmse-b.rmse,order:r.order-b.order});
+ return {models,base,proteins:stats.length,sites:points.length,pairs:count,groups:gs.length,excludedObservedTies:ties,draws,summary,points};
+}
+let state,raw=demo,pairRaw='',usingDemo=true;const pct=v=>(100*v).toFixed(1)+'%',num=v=>v.toFixed(4),pp=v=>(v>=0?'+':'')+(100*v).toFixed(1)+' pp';
+const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+function select(el,values,want){el.replaceChildren(...values.map(v=>{const x=make('option',v);x.value=v;return x;}));if(values.includes(want))el.value=want;}
+function dl(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=make('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function status(t,err=false){$('status').textContent=t;$('status').dataset.error=err;}
+function report(){const prev=$('scatterModel').value;select($('baseline'),state.models,state.base);select($('scatterModel'),state.models,prev||state.models.find(m=>m!==state.base));
+ $('badge').textContent=usingDemo?'Synthetic demo':'Your dataset';$('stats').replaceChildren(...[['Proteins',state.proteins],['Sites scored',state.sites],['Site pairs',state.pairs]].map(([k,v])=>{const a=make('div',undefined,'metric');a.append(make('small',k),make('strong',v.toLocaleString()));return a;}));
+ const best=[...state.summary].sort((a,b)=>b.order-a.order)[0], err=[...state.summary].sort((a,b)=>a.mae-b.mae)[0];
+ $('take').textContent='Top pair accuracy: '+best.model+' ('+pct(best.order)+'). Lowest MAE: '+err.model+' ('+num(err.mae)+'). Based on '+state.groups+' groups.';
+ $('table').replaceChildren(...state.summary.map(r=>{const tr=make('tr');if(r.model===state.base)tr.className='active';const c=r.ci.order;const delta=r.model===state.base?'Baseline':pp(r.delta.order)+(c?' ['+pp(c[0])+', '+pp(c[1])+']':' (CI unavailable)');[r.model,pct(r.order),num(r.mae),num(r.rmse),delta].forEach(t=>tr.append(make('td',t)));return tr;}));bars();scatter();}
+function bars(){const k=$('measure').value;const max=k==='order'?1:Math.max(...state.summary.map(r=>r[k]),1e-9);
+ $('barNote').textContent=k==='order'?'Higher is better. 50% is random ordering for untied pairs.':'Lower is better. Bars start at zero and show observed units.';
+ $('bars').replaceChildren(...state.summary.map(r=>{const row=make('div',undefined,'bar-row'+(r.model===state.base?' base':''));const track=make('div',undefined,'track');const fill=make('div',undefined,'fill');fill.style.width=(100*r[k]/max)+'%';track.append(fill);row.append(make('span',r.model,'bar-name'),track,make('span',k==='order'?pct(r[k]):num(r[k]),'num'));return row;}));}
+function scatter(){const model=$('scatterModel').value,j=state.models.indexOf(model)+1;const all=state.points;const p=all.filter((_,i)=>i%Math.ceil(all.length/900)===0);
+ const lo=all.reduce((v,q)=>Math.min(v,q.values[0],q.values[j]),Infinity),max=all.reduce((v,q)=>Math.max(v,q.values[0],q.values[j]),-Infinity),hi=max>lo?max:lo+1;
+ const mk=(tag,attrs={},t)=>{const q=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))q.setAttribute(k,v);if(t!==undefined)q.textContent=t;return q;};
+ const svg=mk('svg',{viewBox:'0 0 440 278',role:'img','aria-label':'Observed versus predicted change for '+model});const x=v=>57+356*(v-lo)/(hi-lo), y=v=>231-208*(v-lo)/(hi-lo);
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;svg.append(mk('line',{x1:x(v),x2:x(v),y1:22,y2:231,stroke:'#d4dfd5'}),mk('line',{x1:57,x2:413,y1:y(v),y2:y(v),stroke:'#d4dfd5'}),mk('text',{x:x(v),y:250,'text-anchor':'middle','font-size':10,fill:'#4a655d'},Number(v.toPrecision(3))),mk('text',{x:51,y:y(v)+3,'text-anchor':'end','font-size':10,fill:'#4a655d'},Number(v.toPrecision(3))));}
+ svg.append(mk('line',{x1:x(lo),y1:y(lo),x2:x(hi),y2:y(hi),stroke:'#8f6b39','stroke-dasharray':'6 5'}));
+ p.forEach(q=>{const a=mk('circle',{cx:x(q.values[0]),cy:y(q.values[j]),r:3.5,fill:'#08755b','fill-opacity':.7});a.append(mk('title',{},q.protein+':'+q.site+' · observed '+num(q.values[0])+' · predicted '+num(q.values[j])));svg.append(a);});
+ svg.append(mk('text',{x:235,y:272,'text-anchor':'middle','font-size':12,fill:'#14322d'},'Observed change'),mk('text',{x:13,y:131,transform:'rotate(-90 13 131)','text-anchor':'middle','font-size':12,fill:'#14322d'},'Predicted change'));
+ $('scatter').replaceChildren(svg);$('scatterCount').textContent=p.length===all.length?'All '+all.length.toLocaleString()+' scored sites shown.':p.length.toLocaleString()+' of '+all.length.toLocaleString()+' sites plotted; metrics use all scored sites.';}
+async function run(){try{$('run').disabled=true;state=core(raw,pairRaw,$('baseline').value);state.syntheticDemo=usingDemo;report();status((usingDemo?'Demo':"Comparison")+' ready.');}catch(e){status(e.message,true);}finally{$('run').disabled=false;}}
+$('demo').onclick=()=>{raw=demo;pairRaw='';usingDemo=true;$('input').value=$('pairs').value='';select($('baseline'),['sequence_baseline','local_refold'],'sequence_baseline');run();};
+$('template').onclick=()=>dl('refold-eval-template.csv',demo,'text/csv');
+$('input').onchange=async()=>{try{const f=$('input').files[0];if(!f)return;if(f.size>8e6)throw Error('Use an input under 8 MB, or run the CLI.');const t=await f.text();const d=parseCSV(t);raw=t;usingDemo=false;select($('baseline'),d.cols.filter(x=>!headers.includes(x)));status('Loaded '+f.name+'. Run comparison to update the results.');}catch(e){status(e.message,true);}};
+$('pairs').onchange=async()=>{try{const f=$('pairs').files[0];if(f&&f.size>8e6)throw Error('Use a pair list under 8 MB.');pairRaw=f?await f.text():'';status('Run comparison to apply the pair list.');}catch(e){status(e.message,true);}};
+$('run').onclick=run;$('baseline').onchange=run;$('measure').onchange=bars;$('scatterModel').onchange=scatter;
+const esc=t=>'"'+String(t).replaceAll('"','""')+'"';
+$('csv').onclick=()=>dl('refold-eval-results.csv',['model,mae,rmse,pair_accuracy,delta_accuracy,ci95_low,ci95_high',...state.summary.map(r=>[esc(r.model),r.mae,r.rmse,r.order,r.delta.order,...(r.ci.order||['',''])].join(','))].join('\n'),'text/csv');
+$('json').onclick=()=>{const {points,...safe}=state;dl('refold-eval-report.json',JSON.stringify(safe,null,2),'application/json');};
+$('demo').onclick();
+</script></html>
