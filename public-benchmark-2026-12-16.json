@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-16",
+  "target": "Magnitude of age-associated CA1 LiP-MS change",
+  "score": "Magnitude of young-rat five-minute refolding signal; direct ranking with no fitted model",
+  "weighting": "Equal weight per protein; confidence intervals from 2500 homology-group resamples",
+  "sources": [
+    "https://zenodo.org/records/13795774",
+    "https://zenodo.org/records/15103402"
+  ],
+  "comparisons": [
+    {
+      "panel": "Same cleavage site",
+      "proteins": 385,
+      "pairs": 8655,
+      "order": 0.5245245108951033,
+      "ci95": [
+        0.4912919123849917,
+        0.559542409637434
+      ]
+    },
+    {
+      "panel": "Within five residues",
+      "proteins": 350,
+      "pairs": 6736,
+      "order": 0.5513614235115742,
+      "ci95": [
+        0.5158072650621418,
+        0.5862678104595151
+      ]
+    }
+  ]
+}
