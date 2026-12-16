@@ -1,0 +1,178 @@
+{
+  "source_sha256": {
+    "S3": "c076e06d0221504e949415f29689934c8e05379a3c6dfea14ff2d760887285ec",
+    "S4": "9a189609fcaefab92fe16e117a985795f7a70092a64de61fed2e4feb658d9170",
+    "fasta": "71887ad64287eea3048c6830de20a137092e378e4bcccaa3eefcf710e93ab6bf"
+  },
+  "n_mice": 16,
+  "s3_rows": 19153,
+  "s4_rows": 1630,
+  "s4_proteins": 809,
+  "source_s4_p_lt_05_n": 89,
+  "s3_match_by_age_delta_n": 1630,
+  "s3_s4_flag_agreement_fraction": 0.9250766871165644,
+  "s4_all_zero_indicator_columns_missing_despite_s3": [
+    8,
+    9
+  ],
+  "s3_present_S4_rows_per_affected_mouse": [
+    1064,
+    890
+  ],
+  "s4_bh_fdr_05_peptides": 0,
+  "verified_combined_n": 1630,
+  "verified_combined_proteins": 809,
+  "strict_current_canonical": {
+    "n": 1346,
+    "proteins": 656,
+    "groups": 594,
+    "primary": {
+      "zero": {
+        "mae": 0.11717986130463014,
+        "rmse": 0.15593836045955353,
+        "rho": null
+      },
+      "mean": {
+        "mae": 0.1073082567586859,
+        "rmse": 0.14123698135036605,
+        "rho": -0.06456327949905405
+      },
+      "median": {
+        "mae": 0.10693622974348482,
+        "rmse": 0.14172762605581835,
+        "rho": -0.0552697443998587
+      },
+      "ridge": {
+        "mae": 0.10760876051342366,
+        "rmse": 0.141277358621298,
+        "rho": -0.044350970201824026
+      }
+    },
+    "equal_protein": {
+      "zero": {
+        "mae": 0.1254490114753572,
+        "rmse": 0.16657579560359892,
+        "rho": null
+      },
+      "mean": {
+        "mae": 0.11421473414742454,
+        "rmse": 0.15056486822539233,
+        "rho": -0.06456327949905405
+      },
+      "median": {
+        "mae": 0.11417543266939117,
+        "rmse": 0.15141618736001902,
+        "rho": -0.0552697443998587
+      },
+      "ridge": {
+        "mae": 0.11439954204092781,
+        "rmse": 0.1504683498922603,
+        "rho": -0.044350970201824026
+      }
+    },
+    "delta_ridge_vs_median_95_fixed_oof_group_bootstrap": [
+      [
+        -0.0001230993563992541,
+        0.0014104537915801886
+      ],
+      [
+        -0.0012369273851498455,
+        0.00041835843492385536
+      ]
+    ],
+    "sign_summary": {
+      "observed_negative_fraction": 0.6887072808320951,
+      "large_n": 241,
+      "negative_fraction_in_large": 0.8713692946058091,
+      "ridge_sign_accuracy_in_large": 0.8713692946058091,
+      "median_sign_accuracy_in_large": 0.8713692946058091
+    }
+  },
+  "strict_min_4_per_age": {
+    "n": 654,
+    "proteins": 360,
+    "groups": 323,
+    "primary": {
+      "zero": {
+        "mae": 0.09073053049486313,
+        "rmse": 0.11790332261753156,
+        "rho": null
+      },
+      "mean": {
+        "mae": 0.08096204209924034,
+        "rmse": 0.1045581436945663,
+        "rho": -0.027645641054558346
+      },
+      "median": {
+        "mae": 0.08082098746298845,
+        "rmse": 0.10485943026125552,
+        "rho": -0.014661038896506592
+      },
+      "ridge": {
+        "mae": 0.08107331487764907,
+        "rmse": 0.10465299317850356,
+        "rho": -0.017853545837293913
+      }
+    },
+    "equal_protein": {
+      "zero": {
+        "mae": 0.09358788763874275,
+        "rmse": 0.12224927113091301,
+        "rho": null
+      },
+      "mean": {
+        "mae": 0.0840638936526056,
+        "rmse": 0.10805521265962353,
+        "rho": -0.027645641054558346
+      },
+      "median": {
+        "mae": 0.08391374376582936,
+        "rmse": 0.10855738021455562,
+        "rho": -0.014661038896506592
+      },
+      "ridge": {
+        "mae": 0.08409246022737217,
+        "rmse": 0.10800409992637187,
+        "rho": -0.017853545837293913
+      }
+    },
+    "delta_ridge_vs_median_95_fixed_oof_group_bootstrap": [
+      [
+        -0.0003728925418484662,
+        0.0009148285369089473
+      ],
+      [
+        -0.0008476713901792227,
+        0.00047229338641479674
+      ]
+    ],
+    "sign_summary": {
+      "observed_negative_fraction": 0.7110091743119266,
+      "large_n": 59,
+      "negative_fraction_in_large": 0.9491525423728814,
+      "ridge_sign_accuracy_in_large": 0.9491525423728814,
+      "median_sign_accuracy_in_large": 0.9491525423728814
+    }
+  },
+  "all_s4_direction_mean_molar": -0.06887301810172072,
+  "all_s4_negative_fraction": 0.6914110429447853,
+  "independent_halves_note": "Repeated overlapping cohort partitions; each comparison uses disjoint mice within that split, >=2 per age per half; summary is descriptive",
+  "halves_n_splits": 120,
+  "halves_q10_median_q90_n_rho_sign": [
+    [
+      428.0,
+      490.0,
+      534.2
+    ],
+    [
+      -0.03507940341318545,
+      0.041496039595357415,
+      0.09004178345884187
+    ],
+    [
+      0.466890063944909,
+      0.5370917616482966,
+      0.5744597645541042
+    ]
+  ]
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Research update · 2026-12-16
+- Added mouse STEPP LiP neighbor imputation, assembly occlusion and SPROX benchmarks.
+- Published aggregate results, rerun commands and selected analysis files.
+
 ## 0.3.6 · 2026-12-16
 - Added browser, offline and CLI entry points in the repository README.
 - Exposed the CLI, runnable sample, expected output and regression tests as separate files.
